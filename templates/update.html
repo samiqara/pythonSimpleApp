@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="mb-4">
+    <h3>Edit user:</h3>
+    <form action="{{ url_for('update_user') }}" method="POST">
+        <input type="hidden" name="user_id" value="{{ user.id }}">
+
+        <div class="mb-4">
+            <input type="text" name="name" value="{{ user.name }}" class="form-control mb-2" />
+            <input type="email" name="email" value="{{ user.email }}" class="form-control" />
+        </div>
+
+        <div class="d-flex">
+            <button type="submit" class="btn btn-success me-3">Apply</button>
+            <a href="/" class="btn btn-danger">Cancel</a>
+        </div>
+    </form>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    {% for msg in messages %}
+    <p class="text-danger">{{msg}}</p>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+</div>
+{% endblock %}
